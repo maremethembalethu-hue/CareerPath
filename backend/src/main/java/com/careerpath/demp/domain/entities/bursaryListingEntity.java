@@ -18,7 +18,7 @@ import lombok.NoArgsConstructor;
 @Entity
 @Table(name = "career")
 
-public class bursaryListingEntity {
+public class BursaryListingEntity {
 
     @Id
     private Long id;
