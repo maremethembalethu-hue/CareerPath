@@ -13,22 +13,13 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @Builder
 @Entity
-@Table(name = "subject")
-
-public class Subject {
+@Table(name = "careerField")
+public class CareerFieldEntity {
 
     @Id
     private Long id;
 
-    private String subjectName;
-
-    private String phase;
-
-    private String gradeBand;
-
-    private String subjectGroup;
-
-    private Boolean isLanguage;
+    private String name;
 
     private String description;
 

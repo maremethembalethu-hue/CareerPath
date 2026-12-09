@@ -16,9 +16,9 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @Builder
 @Entity
-@Table(name = "riasecprofile")
+@Table(name = "riasecProfile")
 
-public class RiasecProfile {
+public class RiasecProfileEntity {
 
     @Id
     private Long id;
@@ -30,7 +30,7 @@ public class RiasecProfile {
     private String confidence;
 
     @ManyToOne(cascade = CascadeType.ALL)
-    @JoinColumn(name = "careerfield")
+    @JoinColumn(name = "careerField")
     private Long careerFieldId;
 
 }

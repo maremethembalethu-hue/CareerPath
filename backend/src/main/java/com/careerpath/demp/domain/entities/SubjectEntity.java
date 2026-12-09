@@ -9,16 +9,27 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 @Data
-@NoArgsConstructor
 @AllArgsConstructor
+@NoArgsConstructor
 @Builder
 @Entity
-@Table(name = "bursaryCategory")
+@Table(name = "subject")
 
-public class bursaryCategory {
+public class SubjectEntity {
+
     @Id
     private Long id;
 
-    private String categoryName;
+    private String subjectName;
+
+    private String phase;
+
+    private String gradeBand;
+
+    private String subjectGroup;
+
+    private Boolean isLanguage;
+
+    private String description;
 
 }

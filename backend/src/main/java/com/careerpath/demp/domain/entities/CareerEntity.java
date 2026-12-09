@@ -17,7 +17,7 @@ import lombok.NoArgsConstructor;
 @Builder
 @Entity
 @Table(name = "career")
-public class Career {
+public class CareerEntity {
 
     @Id
     private Long id;
@@ -35,7 +35,7 @@ public class Career {
     private String licenceNote;
 
     @ManyToOne(cascade = CascadeType.ALL)
-    @JoinColumn(name = "careerfield_id")
+    @JoinColumn(name = "careerField_id")
     private Long careerFieldId;
 
 }

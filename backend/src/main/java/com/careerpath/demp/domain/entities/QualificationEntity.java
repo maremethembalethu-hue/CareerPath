@@ -13,14 +13,19 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @Builder
 @Entity
-@Table(name = "careerfield")
-public class CareerField {
+@Table(name = "qualification")
+
+public class QualificationEntity {
 
     @Id
     private Long id;
 
-    private String name;
+    private String qualificationTitle;
 
-    private String description;
+    private String qualificationType;
+
+    private String nqfLevel;
+
+    private String searchTerm;
 
 }

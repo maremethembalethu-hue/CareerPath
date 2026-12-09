@@ -13,22 +13,17 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @Builder
 @Entity
-@Table(name = "institution")
+@Table(name = "dataSource")
 
-public class institution {
+public class DataSourceEntity {
+
     @Id
     private Long id;
 
-    private String institutionName;
+    private String sourceName;
 
-    private String institutionType;
+    private String sourceUrl;
 
-    private String province;
-
-    private String city;
-
-    private String officialWebsite;
-
-    private String registrationInfo;
+    private String sourceType;
 
 }

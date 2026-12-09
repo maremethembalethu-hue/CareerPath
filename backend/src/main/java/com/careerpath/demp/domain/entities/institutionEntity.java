@@ -13,19 +13,22 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @Builder
 @Entity
-@Table(name = "qualification")
+@Table(name = "institution")
 
-public class Qualification {
-
+public class institutionEntity {
     @Id
     private Long id;
 
-    private String qualificationTitle;
+    private String institutionName;
 
-    private String qualificationType;
+    private String institutionType;
 
-    private String nqfLevel;
+    private String province;
 
-    private String searchTerm;
+    private String city;
+
+    private String officialWebsite;
+
+    private String registrationInfo;
 
 }

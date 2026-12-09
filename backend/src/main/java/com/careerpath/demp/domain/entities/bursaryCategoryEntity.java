@@ -9,21 +9,16 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 @Data
-@AllArgsConstructor
 @NoArgsConstructor
+@AllArgsConstructor
 @Builder
 @Entity
-@Table(name = "dataSource")
+@Table(name = "bursaryCategory")
 
-public class DataSource {
-
+public class bursaryCategoryEntity {
     @Id
     private Long id;
 
-    private String sourceName;
-
-    private String sourceUrl;
-
-    private String sourceType;
+    private String categoryName;
 
 }

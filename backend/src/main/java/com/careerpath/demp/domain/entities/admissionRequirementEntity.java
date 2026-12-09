@@ -18,7 +18,7 @@ import lombok.NoArgsConstructor;
 @Entity
 @Table(name = "admissionRequirement")
 
-public class admissionRequirement {
+public class admissionRequirementEntity {
 
     @Id
     private Long id;
