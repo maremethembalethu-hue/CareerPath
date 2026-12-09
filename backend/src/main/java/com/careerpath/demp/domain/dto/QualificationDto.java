@@ -10,10 +10,8 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @Builder
 
-public class QualificationRespondDto {
+public class QualificationDto {
     private Long id;
-
-    private String saqaQualificationId;
 
     private String qualificationTitle;
 
