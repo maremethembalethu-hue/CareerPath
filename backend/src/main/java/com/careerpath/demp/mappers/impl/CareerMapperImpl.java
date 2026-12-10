@@ -20,8 +20,12 @@ public class CareerMapperImpl {
         return modelMapper.map(careerEntity, CareerResponseDto.class);
     }
 
-    public CareerEntity mapFrom(CareerRequestDto careerResponseDto) {
-        return modelMapper.map(careerResponseDto, CareerEntity.class);
+    public CareerEntity mapFrom(CareerRequestDto careerRequestDto) {
+        return modelMapper.map(careerRequestDto, CareerEntity.class);
+    }
+
+    public CareerResponseDto mapFromReqToRes(CareerRequestDto careerRequestDto) {
+        return modelMapper.map(careerRequestDto, CareerResponseDto.class);
     }
 
 }
