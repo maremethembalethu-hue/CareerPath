@@ -6,7 +6,6 @@ import org.springframework.web.bind.annotation.RestController;
 import com.careerpath.demp.domain.dto.CareerRequestDto;
 import com.careerpath.demp.domain.dto.CareerResponseDto;
 import com.careerpath.demp.domain.entities.CareerEntity;
-import com.careerpath.demp.mappers.Mapper;
 import com.careerpath.demp.mappers.impl.CareerMapperImpl;
 import com.careerpath.demp.services.CareerService;
 

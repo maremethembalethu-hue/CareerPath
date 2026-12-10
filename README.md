@@ -7,3 +7,5 @@ CareerPath SA is a free, privacy-first, mobile-friendly web application designed
 ## Class diagram
 
 ![CareerPath: Class diagram](docs/image/class_diagram.png)
+
+
