@@ -29,6 +29,4 @@ public class InstitutionEntity {
 
     private String officialWebsite;
 
-    private String registrationInfo;
-
 }
