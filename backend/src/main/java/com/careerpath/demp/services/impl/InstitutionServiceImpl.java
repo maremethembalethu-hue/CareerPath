@@ -9,7 +9,6 @@ import java.util.stream.StreamSupport;
 import org.springframework.stereotype.Service;
 
 import com.careerpath.demp.domain.entities.InstitutionEntity;
-import com.careerpath.demp.domain.entities.QualificationEntity;
 import com.careerpath.demp.repositories.InstitutionRepository;
 import com.careerpath.demp.services.InstitutionService;
 
