@@ -39,7 +39,7 @@ public class SubjectRepositoryIntegrationTests extends IntegrationTestBase {
         underTest.save(TestDataUtil.createTestSubjectC());
         flushAndClear();
 
-        List<SubjectEntity> result = underTest.findAll();
+        Iterable<SubjectEntity> result = underTest.findAll();
 
         assertThat(result).hasSize(3);
     }
