@@ -24,9 +24,9 @@ public class CareerSubjectEntity {
 
     @ManyToOne(cascade = CascadeType.ALL)
     @JoinColumn(name = "career")
-    private Long careerId;
+    private CareerEntity career;
 
     @ManyToOne(cascade = CascadeType.ALL)
     @JoinColumn(name = "subject")
-    private Long subjectId;
+    private SubjectEntity subject;
 }

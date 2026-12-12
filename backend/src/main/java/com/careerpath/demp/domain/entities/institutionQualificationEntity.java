@@ -25,9 +25,9 @@ public class InstitutionQualificationEntity {
 
     @ManyToOne(cascade = CascadeType.ALL)
     @JoinColumn(name = "institution")
-    private Long institutionId;
+    private InstitutionEntity institution;
 
     @ManyToOne(cascade = CascadeType.ALL)
     @JoinColumn(name = "qualification")
-    private Long qualificationId;
+    private QualificationEntity qualification;
 }

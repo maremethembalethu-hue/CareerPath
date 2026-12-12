@@ -35,7 +35,7 @@ public class CareerEntity {
     private String licenceNote;
 
     @ManyToOne(cascade = CascadeType.ALL)
-    @JoinColumn(name = "careerField_id")
-    private Long careerFieldId;
+    @JoinColumn(name = "careerField")
+    private CareerFieldEntity careerField;
 
 }

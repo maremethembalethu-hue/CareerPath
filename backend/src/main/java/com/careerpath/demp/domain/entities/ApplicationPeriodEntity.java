@@ -27,7 +27,7 @@ public class ApplicationPeriodEntity {
 
     @ManyToOne(cascade = CascadeType.ALL)
     @JoinColumn(name = "institution")
-    private Long institutionId;
+    private InstitutionEntity institution;
 
     private Integer intakeYear;
 

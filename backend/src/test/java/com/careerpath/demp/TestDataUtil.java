@@ -78,7 +78,7 @@ public final class TestDataUtil {
 
     public static CareerEntity createTestCareerA(final CareerFieldEntity careerField) {
         return CareerEntity.builder()
-                .careerFieldId(careerField.getId())
+                .careerField(careerField)
                 .careerName("Software Developer")
                 .description("Designs and builds software")
                 .onetCode("15-1252.00")
@@ -88,7 +88,7 @@ public final class TestDataUtil {
 
     public static CareerEntity createTestCareerB(final CareerFieldEntity careerField) {
         return CareerEntity.builder()
-                .careerFieldId(careerField.getId())
+                .careerField(careerField)
                 .careerName("Civil Engineer")
                 .description("Plans and oversees infrastructure")
                 .onetCode("17-2051.00")
@@ -98,7 +98,7 @@ public final class TestDataUtil {
 
     public static CareerEntity createTestCareerC(final CareerFieldEntity careerField) {
         return CareerEntity.builder()
-                .careerFieldId(careerField.getId())
+                .careerField(careerField)
                 .careerName("Registered Nurse")
                 .description("Provides patient care")
                 .onetCode("29-1141.00")
@@ -201,7 +201,7 @@ public final class TestDataUtil {
 
     public static BursaryListingEntity createTestBursaryListingA(final BursaryCategoryEntity category) {
         return BursaryListingEntity.builder()
-                .bursaryCategoryId(category.getId())
+                .bursaryCategory(category)
                 .bursaryName("Sasol STEM Bursary")
                 .listingUrl("https://example.org/listing/sasol")
                 .officialApplicationUrl("https://example.org/apply/sasol")
@@ -211,7 +211,7 @@ public final class TestDataUtil {
 
     public static BursaryListingEntity createTestBursaryListingB(final BursaryCategoryEntity category) {
         return BursaryListingEntity.builder()
-                .bursaryCategoryId(category.getId())
+                .bursaryCategory(category)
                 .bursaryName("Discovery Health Bursary")
                 .listingUrl("https://example.org/listing/discovery")
                 .officialApplicationUrl("https://example.org/apply/discovery")
@@ -221,7 +221,7 @@ public final class TestDataUtil {
 
     public static BursaryListingEntity createTestBursaryListingC(final BursaryCategoryEntity category) {
         return BursaryListingEntity.builder()
-                .bursaryCategoryId(category.getId())
+                .bursaryCategory(category)
                 .bursaryName("Absa Commerce Bursary")
                 .listingUrl("https://example.org/listing/absa")
                 .officialApplicationUrl("https://example.org/apply/absa")

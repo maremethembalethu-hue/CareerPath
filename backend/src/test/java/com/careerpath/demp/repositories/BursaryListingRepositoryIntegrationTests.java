@@ -41,7 +41,7 @@ public class BursaryListingRepositoryIntegrationTests extends IntegrationTestBas
 
         assertThat(result).isPresent();
         assertThat(result.get().getBursaryName()).isEqualTo("Sasol STEM Bursary");
-        assertThat(result.get().getBursaryCategoryId()).isEqualTo(parent.getId());
+        assertThat(result.get().getBursaryCategory().getId()).isEqualTo(parent.getId());
     }
 
     @Test

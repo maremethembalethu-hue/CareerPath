@@ -31,6 +31,6 @@ public class RiasecProfileEntity {
 
     @ManyToOne(cascade = CascadeType.ALL)
     @JoinColumn(name = "careerField")
-    private Long careerFieldId;
+    private CareerEntity careerField;
 
 }

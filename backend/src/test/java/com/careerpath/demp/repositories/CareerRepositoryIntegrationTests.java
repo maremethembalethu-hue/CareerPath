@@ -39,7 +39,7 @@ public class CareerRepositoryIntegrationTests extends IntegrationTestBase {
 
         assertThat(result).isPresent();
         assertThat(result.get().getCareerName()).isEqualTo("Software Developer");
-        assertThat(result.get().getCareerFieldId()).isEqualTo(parent.getId());
+        assertThat(result.get().getCareerField().getId()).isEqualTo(parent.getId());
     }
 
     @Test

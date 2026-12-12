@@ -33,6 +33,6 @@ public class AdmissionRequirementEntity {
 
     @ManyToOne(cascade = CascadeType.ALL)
     @JoinColumn(name = "institutionQualification")
-    private Long institutionQualificationId;
+    private InstitutionQualificationEntity institutionQualification;
 
 }

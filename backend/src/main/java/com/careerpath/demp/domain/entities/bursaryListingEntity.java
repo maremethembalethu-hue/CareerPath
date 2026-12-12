@@ -24,8 +24,8 @@ public class BursaryListingEntity {
     private Long id;
 
     @ManyToOne(cascade = CascadeType.ALL)
-    @JoinColumn(name = "bursaryCategory_id")
-    private Long bursaryCategoryId;
+    @JoinColumn(name = "bursaryCategory")
+    private BursaryCategoryEntity bursaryCategory;
 
     private String bursaryName;
 

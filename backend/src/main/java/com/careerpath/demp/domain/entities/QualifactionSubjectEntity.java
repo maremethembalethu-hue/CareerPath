@@ -25,11 +25,11 @@ public class QualifactionSubjectEntity {
 
     @ManyToOne(cascade = CascadeType.ALL)
     @JoinColumn(name = "qualification")
-    private Long qualificationId;
+    private QualificationEntity qualification;
 
     @ManyToOne(cascade = CascadeType.ALL)
     @JoinColumn(name = "subject")
-    private Long subjectId;
+    private SubjectEntity subject;
 
     private String requirementType;
 
