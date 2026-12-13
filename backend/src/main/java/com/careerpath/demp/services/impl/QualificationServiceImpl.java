@@ -24,6 +24,7 @@ public class QualificationServiceImpl implements QualificationService {
 
     @Override
     public QualificationEntity createQualification(QualificationEntity qualificationEntity) {
+        qualificationEntity.setId(null);
         return qualificationRepository.save(qualificationEntity);
     }
 
@@ -35,11 +36,17 @@ public class QualificationServiceImpl implements QualificationService {
 
     @Override
     public QualificationEntity updateQualification(Long id, QualificationEntity qualificationEntity) {
-        if (!qualificationRepository.existsById(id)) {
-            throw new EntityNotFoundException("Qualification not found with id " + id);
-        }
-        qualificationEntity.setId(id);
-        return qualificationRepository.save(qualificationEntity);
+        QualificationEntity existingQualification = qualificationRepository.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException(
+                        "Qualification not found with id " + id));
+
+        // // Update the fields
+        existingQualification.setQualificationTitle(qualificationEntity.getQualificationTitle());
+        existingQualification.setQualificationType(qualificationEntity.getQualificationType());
+        existingQualification.setNqfLevel(qualificationEntity.getNqfLevel());
+        existingQualification.setSearchTerm(qualificationEntity.getSearchTerm());
+
+        return qualificationRepository.save(existingQualification);
     }
 
     @Override

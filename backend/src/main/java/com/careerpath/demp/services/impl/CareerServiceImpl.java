@@ -24,6 +24,7 @@ public class CareerServiceImpl implements CareerService {
 
     @Override
     public CareerEntity createCareer(CareerEntity careerEntity) {
+        careerEntity.setId(null);
         return careerRepository.save(careerEntity);
     }
 
@@ -34,11 +35,19 @@ public class CareerServiceImpl implements CareerService {
 
     @Override
     public CareerEntity updateCareer(Long id, CareerEntity careerEntity) {
-        if (!careerRepository.existsById(id)) {
-            throw new EntityNotFoundException("Career not found with id " + id);
-        }
-        careerEntity.setId(id);
-        return careerRepository.save(careerEntity);
+        CareerEntity existingCareer = careerRepository.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException(
+                        "Career not found with id " + id));
+
+        // Update the fields
+        existingCareer.setCareerName(careerEntity.getCareerName());
+        existingCareer.setDescription(careerEntity.getDescription());
+        existingCareer.setOnetCode(careerEntity.getOnetCode());
+        existingCareer.setOfoCode(careerEntity.getOfoCode());
+        existingCareer.setInDhetHighDemandList(careerEntity.getInDhetHighDemandList());
+        existingCareer.setLicenceNote(careerEntity.getLicenceNote());
+
+        return careerRepository.save(existingCareer);
     }
 
     @Override

@@ -57,7 +57,7 @@ public class CareerControllerIntegrationTests extends IntegrationTestBase {
         mockMvc.perform(post("/careers").contentType(MediaType.APPLICATION_JSON).content(json))
                 .andExpect(jsonPath("$.id").isNumber())
                 .andExpect(jsonPath("$.careerName").value("Software Developer"))
-                .andExpect(jsonPath("$.careerFieldId").value(careerField.getId()));
+                .andExpect(jsonPath("$.careerFieldName").value("Technology"));
     }
 
     // List

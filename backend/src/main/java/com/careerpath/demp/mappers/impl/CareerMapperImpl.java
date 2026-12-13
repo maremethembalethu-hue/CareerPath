@@ -6,26 +6,48 @@ import org.springframework.stereotype.Component;
 import com.careerpath.demp.domain.dto.CareerRequestDto;
 import com.careerpath.demp.domain.dto.CareerResponseDto;
 import com.careerpath.demp.domain.entities.CareerEntity;
+import com.careerpath.demp.domain.entities.CareerFieldEntity;
+import com.careerpath.demp.repositories.CareerFieldRepository;
+
+import jakarta.persistence.EntityNotFoundException;
 
 @Component
 public class CareerMapperImpl {
 
-    private ModelMapper modelMapper;
+    private final ModelMapper modelMapper;
+    private final CareerFieldRepository careerFieldRepository;
 
-    public CareerMapperImpl(ModelMapper modelMapper) {
+    public CareerMapperImpl(
+            ModelMapper modelMapper,
+            CareerFieldRepository careerFieldRepository) {
         this.modelMapper = modelMapper;
+        this.careerFieldRepository = careerFieldRepository;
     }
 
     public CareerResponseDto mapTo(CareerEntity careerEntity) {
-        return modelMapper.map(careerEntity, CareerResponseDto.class);
+        CareerResponseDto response = modelMapper.map(careerEntity, CareerResponseDto.class);
+
+        if (careerEntity.getCareerField() != null) {
+            response.setCareerFieldName(
+                    careerEntity.getCareerField().getName());
+        }
+
+        return response;
     }
 
-    public CareerEntity mapFrom(CareerRequestDto careerRequestDto) {
-        return modelMapper.map(careerRequestDto, CareerEntity.class);
-    }
+    public CareerEntity mapFrom(CareerRequestDto request) {
+        CareerEntity career = modelMapper.map(request, CareerEntity.class);
 
-    public CareerResponseDto mapFromReqToRes(CareerRequestDto careerRequestDto) {
-        return modelMapper.map(careerRequestDto, CareerResponseDto.class);
-    }
+        if (request.getCareerFieldId() != null) {
+            CareerFieldEntity careerField = careerFieldRepository
+                    .findById(request.getCareerFieldId())
+                    .orElseThrow(() -> new EntityNotFoundException(
+                            "Career field not found with id "
+                                    + request.getCareerFieldId()));
 
+            career.setCareerField(careerField);
+        }
+
+        return career;
+    }
 }
