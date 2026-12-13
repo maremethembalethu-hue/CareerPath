@@ -57,7 +57,7 @@ public class CareerControllerIntegrationTests extends IntegrationTestBase {
         mockMvc.perform(post("/careers").contentType(MediaType.APPLICATION_JSON).content(json))
                 .andExpect(jsonPath("$.id").isNumber())
                 .andExpect(jsonPath("$.careerName").value("Software Developer"))
-                .andExpect(jsonPath("$.careerFieldName").value("Technology"));
+                .andExpect(jsonPath("$.careerFieldName").value("Information Technology"));
     }
 
     // List
@@ -76,7 +76,7 @@ public class CareerControllerIntegrationTests extends IntegrationTestBase {
         mockMvc.perform(get("/careers").contentType(MediaType.APPLICATION_JSON))
                 .andExpect(jsonPath("$[0].id").isNumber())
                 .andExpect(jsonPath("$[0].careerName").value("Software Developer"))
-                .andExpect(jsonPath("$[0].careerFieldId").value(careerField.getId()));
+                .andExpect(jsonPath("$[0].careerFieldName").value("Information Technology"));
     }
 
     // Get one
@@ -113,7 +113,7 @@ public class CareerControllerIntegrationTests extends IntegrationTestBase {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.id").value(saved.getId()))
                 .andExpect(jsonPath("$.careerName").value("UPDATED"))
-                .andExpect(jsonPath("$.careerFieldId").value(careerField.getId()));
+                .andExpect(jsonPath("$.careerFieldName").value("Information Technology"));
     }
 
     // Needs GlobalExceptionHandler: without it the service's
