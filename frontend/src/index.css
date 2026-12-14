@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+/* Brand colours. They become classes such as bg-brand, text-brand, border-line. */
+@theme {
+  --color-brand: #1f4e94;
+  --color-brand-light: #e3ebf6;
+  --color-line: #c9d6e6;
+}
+
+/* Page defaults */
+@layer base {
+  body { @apply bg-slate-50 font-sans text-slate-800; }
+  h1 { @apply mb-2 text-3xl font-bold; }
+  h2 { @apply mt-6 mb-2 text-xl font-semibold; }
+}
+
+/* Our own class names, built from Tailwind utilities.
+   You can also type utilities straight into any JSX, e.g. className="mt-4 text-lg". */
+@layer components {
+  .navbar { @apply flex items-center justify-between bg-brand px-4 py-3; }
+  .navbar a { @apply ml-4 text-white no-underline; }
+  .navbar .logo { @apply ml-0 text-lg font-bold; }
+
+  .lead { @apply text-lg text-slate-600; }
+  .note { @apply text-sm text-slate-500; }
+  .error { @apply text-red-700; }
+  .loading { @apply py-6 text-slate-600; }
+
+  .btn { @apply inline-block cursor-pointer rounded-xl border-0 px-5 py-3.5 text-center text-base no-underline disabled:cursor-not-allowed disabled:opacity-45; }
+  .btn-primary { @apply bg-brand text-white; }
+  .btn-secondary { @apply bg-brand-light text-brand; }
+  .actions { @apply my-6 flex flex-wrap gap-3; }
+
+  .chip { @apply cursor-pointer rounded-full border-2 border-line bg-white px-4 py-3 text-base; }
+  .chip.selected { @apply border-brand bg-brand-light; }
+  .grade-row, .option-list { @apply flex flex-wrap gap-2.5; }
+
+  .interest-grid { @apply my-4 grid grid-cols-2 gap-3 sm:grid-cols-3; }
+  .interest-card { @apply flex cursor-pointer flex-col items-center gap-2 rounded-2xl border-2 border-line bg-white px-2 py-4 text-sm; }
+  .interest-card.selected { @apply border-brand bg-brand-light; }
+  .interest-card .emoji { @apply text-3xl; }
+
+  .field { @apply my-4 block font-semibold; }
+  .field input { @apply mt-1.5 block w-full rounded-xl border-2 border-line p-3 text-base; }
+
+  .step-label { @apply mb-1.5 text-slate-500; }
+  .progress { @apply mb-4 h-2 overflow-hidden rounded-full bg-slate-200; }
+  .progress-fill { @apply h-full bg-brand; }
+
+  .question { @apply my-5; }
+  .card { @apply my-3.5 rounded-2xl bg-white p-4 shadow-sm; }
+  .card h3 { @apply mb-1.5 text-lg font-semibold; }
+  .badge { @apply mb-2 inline-block rounded-full bg-green-100 px-2.5 py-1 text-sm text-green-800; }
+  .reasons { @apply list-disc pl-5 text-slate-600; }
+  .pathway { @apply list-decimal pl-5; }
+  .pathway li { @apply mb-2.5; }
+}
