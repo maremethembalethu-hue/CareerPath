@@ -1,6 +1,5 @@
 package com.careerpath.demp.domain.entities;
 
-import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -18,7 +17,7 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @Builder
 @Entity
-@Table(name = "career")
+@Table(name = "bursaryListing")
 
 public class BursaryListingEntity {
 

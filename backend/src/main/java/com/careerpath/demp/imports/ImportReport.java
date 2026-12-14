@@ -120,14 +120,40 @@ public class ImportReport {
             this.unmappedColumns = columns;
         }
 
-        public String getFileName() { return fileName; }
-        public int getRowsRead() { return rowsRead; }
-        public int getInserted() { return inserted; }
-        public int getFailed() { return failed; }
-        public int getWarningCount() { return warningCount; }
-        public String getSkippedReason() { return skippedReason; }
-        public List<String> getErrors() { return errors; }
-        public List<String> getWarnings() { return warnings; }
-        public Set<String> getUnmappedColumns() { return unmappedColumns; }
+        public String getFileName() {
+            return fileName;
+        }
+
+        public int getRowsRead() {
+            return rowsRead;
+        }
+
+        public int getInserted() {
+            return inserted;
+        }
+
+        public int getFailed() {
+            return failed;
+        }
+
+        public int getWarningCount() {
+            return warningCount;
+        }
+
+        public String getSkippedReason() {
+            return skippedReason;
+        }
+
+        public List<String> getErrors() {
+            return errors;
+        }
+
+        public List<String> getWarnings() {
+            return warnings;
+        }
+
+        public Set<String> getUnmappedColumns() {
+            return unmappedColumns;
+        }
     }
 }

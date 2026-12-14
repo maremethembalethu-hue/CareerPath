@@ -1,6 +1,7 @@
 package com.careerpath.demp.domain.entities;
 
 import jakarta.persistence.CascadeType;
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -25,16 +26,21 @@ public class CareerEntity {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Column(columnDefinition = "TEXT")
     private String careerName;
 
+    @Column(columnDefinition = "TEXT")
     private String description;
 
+    @Column(columnDefinition = "TEXT")
     private String onetCode;
 
+    @Column(columnDefinition = "TEXT")
     private String ofoCode;
 
     private Boolean inDhetHighDemandList;
 
+    @Column(columnDefinition = "TEXT")
     private String licenceNote;
 
     @ManyToOne
@@ -42,20 +48,3 @@ public class CareerEntity {
     private CareerFieldEntity careerField;
 
 }
-
-// @Override
-// public CareerEntity updateCareer(Long id, CareerEntity careerEntity) {
-// CareerEntity existingCareer = careerRepository.findById(id)
-// .orElseThrow(() -> new EntityNotFoundException(
-// "Career not found with id " + id));
-
-// // Update the fields
-// existingCareer.setCareerName(careerEntity.getCareerName());
-// existingCareer.setDescription(careerEntity.getDescription());
-// existingCareer.setOnetCode(careerEntity.getOnetCode());
-// existingCareer.setOfoCode(careerEntity.getOfoCode());
-// existingCareer.setInDhetHighDemandList(careerEntity.getInDhetHighDemandList());
-// existingCareer.setLicenceNote(careerEntity.getLicenceNote());
-
-// return careerRepository.save(existingCareer);
-// }

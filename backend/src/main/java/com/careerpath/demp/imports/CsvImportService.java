@@ -43,10 +43,14 @@ import jakarta.persistence.criteria.CriteriaQuery;
 /**
  * Imports the ten CSV files in an order that respects the foreign keys.
  *
- * - Every row is saved in its own transaction, so one bad row never stops the import.
- * - A file is skipped when its table already contains data, so running twice is safe.
- * - Relationships are set with em.getReference(...), because several of your entities use
- *   cascade = ALL on @ManyToOne, which would reject an entity that is no longer managed.
+ * - Every row is saved in its own transaction, so one bad row never stops the
+ * import.
+ * - A file is skipped when its table already contains data, so running twice is
+ * safe.
+ * - Relationships are set with em.getReference(...), because several of your
+ * entities use
+ * cascade = ALL on @ManyToOne, which would reject an entity that is no longer
+ * managed.
  */
 @Service
 public class CsvImportService {
@@ -69,7 +73,8 @@ public class CsvImportService {
         Map<String, Long> institutionIdsByCsvId = new HashMap<>();
         report.add(importFile(dir, Spec.of("institutions.csv", InstitutionEntity.class)
                 .after((entity, row, result) -> institutionIdsByCsvId.put(row.get("id"), entity.getId()))));
-        // Also by name, so later files still resolve when institutions were imported in an earlier run
+        // Also by name, so later files still resolve when institutions were imported in
+        // an earlier run
         Map<String, Long> institutionIdsByName = loadIdsByName(InstitutionEntity.class, "institutionName");
 
         // 2. Subjects and qualifications
@@ -77,7 +82,8 @@ public class CsvImportService {
         report.add(importFile(dir, Spec.of("qualifications.csv", QualificationEntity.class)
                 .rename("qualification_id", "saqa_qualification_id")));
 
-        // 3. Careers. Career fields are shared records: created once, reused by every career
+        // 3. Careers. Career fields are shared records: created once, reused by every
+        // career
         Map<String, Long> careerFieldIds = loadIdsByName(CareerFieldEntity.class, "name");
         Map<String, Long> subjectIds = loadIdsByName(SubjectEntity.class, "subjectName");
 
@@ -116,20 +122,37 @@ public class CsvImportService {
                 })));
 
         // 4. Files that belong to an institution
-        String missing = missingProperty(AdmissionRequirementEntity.class, "institution");
-        if (missing != null) {
-            report.add(FileResult.skipped("admission_requirements.csv", missing));
-        } else {
-            report.add(importFile(dir, Spec.of("admission_requirements.csv", AdmissionRequirementEntity.class)
-                    .handled("institution_id", "institution_name")
-                    .before((entity, row, result) -> RowPopulator.set(entity, "institution",
-                            em.getReference(InstitutionEntity.class,
-                                    resolveInstitutionId(row, institutionIdsByCsvId, institutionIdsByName))))));
-        }
+        report.add(importFile(
+                dir,
+                Spec.of("admission_requirements.csv", AdmissionRequirementEntity.class)
+
+                        .handled("institution_id", "institution_name")
+
+                        .before((entity, row, result) -> {
+
+                            Long institutionId = findInstitutionId(
+                                    row,
+                                    institutionIdsByCsvId,
+                                    institutionIdsByName);
+
+                            if (institutionId != null) {
+
+                                entity.setInstitution(
+                                        em.getReference(
+                                                InstitutionEntity.class,
+                                                institutionId));
+
+                            } else {
+
+                                // Preserve generic sources such as Khetha and DHET.
+                                entity.setSourceName(row.get("institution_name"));
+                            }
+                        })));
 
         // The CSV column is date_type, your entity field is dataType
         String dateTypeField = RowPopulator.hasWritableProperty(ApplicationPeriodEntity.class, "dateType")
-                ? "date_type" : "data_type";
+                ? "date_type"
+                : "data_type";
         report.add(importFile(dir, Spec.of("application_periods.csv", ApplicationPeriodEntity.class)
                 .handled("institution_id", "institution_name")
                 .rename("date_type", dateTypeField)
@@ -171,9 +194,22 @@ public class CsvImportService {
         return report;
     }
 
-    // ------------------------------------------------------------------
+    private Long findInstitutionId(
+            CsvRow row,
+            Map<String, Long> byCsvId,
+            Map<String, Long> byName) {
+
+        Long id = byCsvId.get(row.get("institution_id"));
+
+        if (id == null && row.get("institution_name") != null) {
+
+            id = byName.get(
+                    norm(row.get("institution_name")));
+        }
+
+        return id;
+    }
     // The generic import of one file
-    // ------------------------------------------------------------------
 
     private <E> FileResult importFile(Path dir, Spec<E> spec) {
         FileResult result = new FileResult(spec.fileName);
@@ -224,9 +260,7 @@ public class CsvImportService {
         return result;
     }
 
-    // ------------------------------------------------------------------
     // Helpers
-    // ------------------------------------------------------------------
 
     private long count(Class<?> type) {
         CriteriaBuilder builder = em.getCriteriaBuilder();
@@ -249,7 +283,8 @@ public class CsvImportService {
         return ids;
     }
 
-    // Saves reference rows (career fields, bursary categories) that do not exist yet
+    // Saves reference rows (career fields, bursary categories) that do not exist
+    // yet
     private <E> void ensureReferences(Class<E> type, String nameProperty, Collection<String> names,
             Map<String, Long> existingIds) {
         for (String name : new TreeSet<>(names)) {
@@ -308,9 +343,7 @@ public class CsvImportService {
         return message.length() > 300 ? message.substring(0, 300) + "..." : message;
     }
 
-    // ------------------------------------------------------------------
     // Description of one import: file, entity and the small differences
-    // ------------------------------------------------------------------
 
     @FunctionalInterface
     private interface RowHook<E> {
@@ -322,9 +355,12 @@ public class CsvImportService {
         final Class<E> type;
         final Set<String> handled = new HashSet<>();
         final Map<String, String> renames = new HashMap<>();
-        Consumer<List<CsvRow>> prepare = rows -> { };
-        RowHook<E> before = (entity, row, result) -> { };
-        RowHook<E> after = (entity, row, result) -> { };
+        Consumer<List<CsvRow>> prepare = rows -> {
+        };
+        RowHook<E> before = (entity, row, result) -> {
+        };
+        RowHook<E> after = (entity, row, result) -> {
+        };
 
         private Spec(String fileName, Class<E> type) {
             this.fileName = fileName;
