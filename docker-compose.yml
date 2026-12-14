@@ -3,17 +3,17 @@
 services:
   db:
     image: postgres:16-alpine
-    container_name: postgres_db
+    #container_name: postgres_db
     environment:
-      POSTGRES_DB: careerPathdb
-      POSTGRES_USER: careerPathuser
-      POSTGRES_PASSWORD: careerPathpass
+      POSTGRES_DB: careerpathdb
+      POSTGRES_USER: careerpathuser
+      POSTGRES_PASSWORD: careerpathpass
     ports:
       - "5432:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U careerPathuser -d careerPathdb"]
+      test: ["CMD-SHELL", "pg_isready -U careerpathuser -d careerpathdb"]
       interval: 5s
       timeout: 5s
       retries: 10
@@ -24,10 +24,14 @@ services:
     container_name: springboot_app
     environment:
       # Spring Boot turns these variables into the matching application.properties settings
-      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/careerPathdb
-      SPRING_DATASOURCE_USERNAME: careerPathuser
-      SPRING_DATASOURCE_PASSWORD: careerPathpass
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/careerpathdb
+      SPRING_DATASOURCE_USERNAME: careerpathuser
+      SPRING_DATASOURCE_PASSWORD: careerpathpass
       SPRING_JPA_HIBERNATE_DDL_AUTO: update
+      APP_DATA_IMPORT_ENABLED: ${IMPORT:-false}
+      APP_DATA_IMPORT_DIRECTORY: /app/data/csv
+    volumes:
+      - ./data:/app/data
     depends_on:
       db:
         condition: service_healthy

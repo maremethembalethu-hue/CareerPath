@@ -38,7 +38,11 @@ public class CsvImportRunner implements ApplicationRunner {
 
         log.info("\n{}", report);
         Path reportFile = dir.resolve("import-report.txt");
-        report.writeTo(reportFile);
-        log.info("Report written to {}", reportFile.toAbsolutePath());
+        try {
+            report.writeTo(reportFile);
+            log.info("Report written to {}", reportFile.toAbsolutePath());
+        } catch (java.io.IOException e) {
+            log.warn("Could not write {}: {}", reportFile.toAbsolutePath(), e.getMessage());
+        }
     }
 }
