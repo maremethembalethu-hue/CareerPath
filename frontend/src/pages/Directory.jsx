@@ -6,7 +6,7 @@ import Loading from "../components/Loading.jsx";
 const TYPES = {
   careers: { api: careersApi, title: "Explore careers", name: "careerName" },
   institutions: { api: institutionsApi, title: "Where to study", name: "institutionName" },
-  qualifications: { api: qualificationsApi, title: "Courses and qualifications", name: "qualificationName" },
+  qualifications: { api: qualificationsApi, title: "Courses and qualifications", name: "qualificationTitle" },
   bursaries: { api: bursariesApi, title: "Bursaries", name: "bursaryName" },
 };
 const PAGE = 6;
@@ -69,7 +69,7 @@ export function DetailPage({ type }) {
       <h1>{nameOf(data, type)}</h1>
       <dl className="card">
         {Object.entries(data)
-          .filter(([k, v]) => !["id", "name", TYPES[type].name].includes(k) && v !== null && v !== "")
+          .filter(([k, v]) => !["id", "name", TYPES[type].name].includes(k) && !/Id$/.test(k) && v !== null && v !== "")
           .map(([k, v]) => (
             <div key={k}>
               <dt>{label(k)}</dt>

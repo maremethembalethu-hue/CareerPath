@@ -23,6 +23,7 @@ export default function CareerDetailsPage() {
     <section>
       <Link to="/careers">All careers</Link>
       <h1>{career.careerName}</h1>
+      {career.careerFieldName && <p className="badge">{career.careerFieldName}</p>}
       <p className="lead">{career.description}</p>
 
       <h2>Your career pathway</h2>
