@@ -13,10 +13,11 @@ const resource = (path) => ({
   byId: (id) => request(`${path}/${encodeURIComponent(id)}`),
   create: (dto) => request(path, "POST", dto),
 });
+// Every controller has GET, GET /{id}, POST and PUT /{id}.
 const updatable = (path) => ({ ...resource(path), update: (id, dto) => request(`${path}/${id}`, "PUT", dto) });
 
-export const careersApi = resource("/careers");
-export const institutionsApi = resource("/institutions");
+export const careersApi = updatable("/careers");
+export const institutionsApi = updatable("/institutions");
 export const qualificationsApi = updatable("/qualifications");
 export const bursariesApi = updatable("/bursaries");
 
