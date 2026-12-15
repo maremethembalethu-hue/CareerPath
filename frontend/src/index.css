@@ -2,14 +2,14 @@
 
 /* Brand colours. They become classes such as bg-brand, text-brand, border-line. */
 @theme {
-  --color-brand: #1f4e94;
-  --color-brand-light: #e3ebf6;
-  --color-line: #c9d6e6;
+  --color-brand: #1b2a6b;
+  --color-brand-light: #fff0c7;
+  --color-line: #d5def5;
 }
 
 /* Page defaults */
 @layer base {
-  body { @apply bg-slate-50 font-sans text-slate-800; }
+  body { @apply bg-[#f2f5ff] text-slate-900; }
   h1 { @apply mb-2 text-3xl font-bold; }
   h2 { @apply mt-6 mb-2 text-xl font-semibold; }
 }
@@ -17,9 +17,19 @@
 /* Our own class names, built from Tailwind utilities.
    You can also type utilities straight into any JSX, e.g. className="mt-4 text-lg". */
 @layer components {
-  .navbar { @apply flex items-center justify-between bg-brand px-4 py-3; }
-  .navbar a { @apply ml-4 text-white no-underline; }
-  .navbar .logo { @apply ml-0 text-lg font-bold; }
+  .navbar { @apply flex flex-wrap items-center justify-between gap-2 bg-brand px-4 py-3 text-white; }
+  .logo { @apply text-lg font-extrabold; }
+  .tabs { @apply fixed inset-x-0 bottom-0 z-10 flex justify-around bg-brand py-2 sm:static sm:gap-2 sm:p-0; }
+  .tabs a { @apply flex flex-col items-center rounded-xl px-2 py-1 text-xs sm:flex-row sm:gap-1 sm:text-sm; }
+  .tabs a.active { @apply bg-amber-400 font-bold text-brand; }
+  .container { @apply mx-auto max-w-2xl px-4 pt-5 pb-28; }
+  .hero { @apply mb-4 rounded-3xl bg-brand p-6 text-white; }
+  .road { @apply ml-3 border-l-4 border-dashed border-amber-400 pl-5; }
+  .road li { @apply relative py-2 font-semibold before:absolute before:top-3.5 before:-left-[30px] before:size-4 before:rounded-full before:bg-amber-400; }
+  .row { @apply flex items-center justify-between gap-3 border-l-8 border-amber-400; }
+  dt { @apply mt-3 text-sm text-slate-500; }
+  dd { @apply break-words; }
+  a:focus-visible, button:focus-visible { @apply outline-4 outline-offset-2 outline-amber-500; }
 
   .lead { @apply text-lg text-slate-600; }
   .note { @apply text-sm text-slate-500; }

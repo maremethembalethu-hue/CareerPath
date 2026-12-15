@@ -13,6 +13,7 @@ export default function RecommendationsPage() {
   const [results, setResults] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [showAll, setShowAll] = useState(false);
 
   useEffect(() => {
     async function load() {
@@ -48,7 +49,7 @@ export default function RecommendationsPage() {
         <p>We could not find a match yet. Try choosing more interests.</p>
       )}
 
-      {results.map((r) => (
+      {results.slice(0, showAll ? results.length : 3).map((r) => (
         <CareerCard
           key={r.career.id}
           career={r.career}
@@ -56,6 +57,11 @@ export default function RecommendationsPage() {
           reasons={r.reasons}
         />
       ))}
+
+      {!showAll && results.length > 3 && (
+        <button className="btn btn-secondary" onClick={() => setShowAll(true)}>Show more careers</button>
+      )}
+      {results.length > 0 && <p className="note">Good place to pause: pick one career and talk about it with someone you trust.</p>}
 
       <div className="actions">
         <Button to="/interests" variant="secondary">Change my answers</Button>

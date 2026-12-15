@@ -8,8 +8,10 @@ export default function HomePage() {
 
   return (
     <section>
-      <h1>Let's discover your future!</h1>
-      <p className="lead">Discover what you love. Explore what you could become.</p>
+      <div className="hero">
+        <h1>Where could your subjects take you?</h1>
+        <p>Start with what you enjoy. Find careers, courses and money to study.</p>
+      </div>
 
       <h2>Which grade are you in?</h2>
       <div className="grade-row">
@@ -30,6 +32,14 @@ export default function HomePage() {
       </div>
 
       <p className="note">No account needed. Your answers stay in your browser.</p>
+
+      <h2>Your road from here</h2>
+      <ol className="road">
+        <li>Find what you enjoy</li>
+        <li>Pick a career to explore</li>
+        <li>Choose where and what to study</li>
+        <li>Find funding and apply</li>
+      </ol>
     </section>
   );
 }

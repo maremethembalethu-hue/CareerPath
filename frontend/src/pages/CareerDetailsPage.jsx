@@ -21,7 +21,7 @@ export default function CareerDetailsPage() {
 
   return (
     <section>
-      <Link to="/recommendations">&larr; Back to my careers</Link>
+      <Link to="/careers">All careers</Link>
       <h1>{career.careerName}</h1>
       <p className="lead">{career.description}</p>
 
