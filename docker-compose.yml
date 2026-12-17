@@ -29,9 +29,8 @@ services:
       SPRING_DATASOURCE_PASSWORD: careerpathpass
       SPRING_JPA_HIBERNATE_DDL_AUTO: update
       APP_DATA_IMPORT_ENABLED: ${IMPORT:-true}
-      APP_DATA_IMPORT_DIRECTORY: /app/backend/data/csv
     volumes:
-      - ./data:/app/data
+      - ./backend/data:/app/data
     depends_on:
       db:
         condition: service_healthy
