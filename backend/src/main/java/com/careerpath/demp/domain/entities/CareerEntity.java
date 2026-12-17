@@ -47,4 +47,7 @@ public class CareerEntity {
     @JoinColumn(name = "careerField")
     private CareerFieldEntity careerField;
 
+    @Column(columnDefinition = "TEXT")
+    private String suggestedSchoolSubjects;
+
 }

@@ -2,6 +2,7 @@ package com.careerpath.demp.imports;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -97,27 +98,34 @@ public class CsvImportService {
                         career.setCareerField(
                                 em.getReference(CareerFieldEntity.class, careerFieldIds.get(norm(field))));
                     }
+                    career.setSuggestedSchoolSubjects(row.get("suggested_school_subjects"));
                 })
                 .after((career, row, result) -> {
                     String list = row.get("suggested_school_subjects");
-                    if (list == null) {
+                    if (list == null)
                         return;
-                    }
-                    for (String raw : list.split(";")) {
-                        String name = raw.trim();
-                        if (name.isEmpty()) {
+                    Set<Long> linked = new HashSet<>();
+                    for (String part : list.split("(?i);|\\s+or\\s+")) {
+                        String name = norm(part.trim());
+                        if (name.isEmpty())
                             continue;
+                        List<Long> ids = new ArrayList<>();
+                        if (subjectIds.containsKey(name)) {
+                            ids.add(subjectIds.get(name));
+                        } else {
+                            subjectIds.forEach((k, v) -> {
+                                if (k.startsWith(name))
+                                    ids.add(v);
+                            });
                         }
-                        Long subjectId = subjectIds.get(norm(name));
-                        if (subjectId == null) {
-                            result.warn("row " + row.number() + ": subject '" + name
-                                    + "' is not in subjects.csv, so it was not linked");
-                            continue;
+                        for (Long id : ids) {
+                            if (!linked.add(id))
+                                continue;
+                            CareerSubjectEntity link = new CareerSubjectEntity();
+                            link.setCareer(career);
+                            link.setSubject(em.getReference(SubjectEntity.class, id));
+                            em.persist(link);
                         }
-                        CareerSubjectEntity link = new CareerSubjectEntity();
-                        link.setCareer(career);
-                        link.setSubject(em.getReference(SubjectEntity.class, subjectId));
-                        em.persist(link);
                     }
                 })));
 

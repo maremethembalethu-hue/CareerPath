@@ -30,11 +30,14 @@ export default function CareerDetailsPage() {
 
       <h2>Subjects for Grades 10 to 12</h2>
       <p className="prose">You choose your subjects at the end of Grade 9 and keep them until matric. These are suggested for this career.</p>
-      {pathway?.subjects?.length ? (
-        <div className="option-list">
-          {pathway.subjects.map((s) => <span key={s.name} className="badge">{s.name}</span>)}
-        </div>
-      ) : <p className="note">No subject suggestions yet for this career.</p>}
+     {pathway?.subjects?.length > 0 && (
+  <div className="option-list">
+    {pathway.subjects.map((s) => <span key={s.name} className="badge">{s.name}</span>)}
+  </div>
+)}
+{pathway?.suggestedSubjectsText
+  ? <p className="note">Our source lists: {pathway.suggestedSubjectsText}. Further research needed to confirm.</p>
+  : !pathway?.subjects?.length && <p className="note">Further research needed. Check the programme's official page.</p>}
       <p className="note">Requirements differ by institution. Check each programme's official page.</p>
 
       <h2>Bursaries for {career.careerFieldName || "this field"}</h2>
