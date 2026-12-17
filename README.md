@@ -8,10 +8,32 @@ CareerPath SA is a free, privacy-first, mobile-friendly web application designed
 
 ## Screenshots
 
-| Home | Career quiz | Career page | Recommendations | Lessons |
-|---|---|---|---|---|
-| ![Home](docs/screenshots/home-desktop.png) | ![Quiz](docs/screenshots/discover.png) | ![Career](docs/screenshots/career-pathway.png) | ![Recommendations](docs/screenshots/results.png) | ![Lessons](docs/screenshots/lesson.png) |
-
+<table>
+  <tr>
+    <th>Home</th>
+    <th>Career quiz</th>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/home-desktop.png" width="450"></td>
+    <td><img src="docs/screenshots/discover.png" width="450"></td>
+  </tr>
+  <tr>
+    <th>Career page</th>
+    <th>Recommendations</th>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/career-pathway.png" width="450"></td>
+    <td><img src="docs/screenshots/results.png" width="450"></td>
+  </tr>
+  <tr>
+    <th colspan="2">Lessons</th>
+  </tr>
+  <tr>
+    <td colspan="2" align="center">
+      <img src="docs/screenshots/lesson.png" width="600">
+    </td>
+  </tr>
+</table>
 
 ## What it does
 
