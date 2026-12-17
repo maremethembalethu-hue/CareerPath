@@ -6,6 +6,14 @@ CareerPath SA is a free, privacy-first, mobile-friendly web application designed
 
 ---
 
+## Screenshots
+
+| Home | Career quiz | Career page | Recommendations
+|---|---|---|
+| ![Home](docs/screenshots/home-desktop.png) | ![Quiz](docs/screenshots/discover.png) | ![Career](docs/screenshots/career-pathway.png) | ![Recommendations](docs/screenshots/results.png) | ![Lessons](docs/screenshots/lesson.png) |
+
+*(Add the images listed in [docs/screenshots/README.md](docs/screenshots/README.md).)*
+
 ## What it does
 
 - **Learn:** short lessons on choosing Grade 10 subjects, the APS, interest types and bursaries, each with a self-check. Progress is saved only in the learner's own browser.
