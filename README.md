@@ -8,11 +8,10 @@ CareerPath SA is a free, privacy-first, mobile-friendly web application designed
 
 ## Screenshots
 
-| Home | Career quiz | Career page | Recommendations
-|---|---|---|
+| Home | Career quiz | Career page | Recommendations | Lessons |
+|---|---|---|---|---|
 | ![Home](docs/screenshots/home-desktop.png) | ![Quiz](docs/screenshots/discover.png) | ![Career](docs/screenshots/career-pathway.png) | ![Recommendations](docs/screenshots/results.png) | ![Lessons](docs/screenshots/lesson.png) |
 
-*(Add the images listed in [docs/screenshots/README.md](docs/screenshots/README.md).)*
 
 ## What it does
 
