@@ -23,3 +23,6 @@ export const bursariesApi = updatable("/bursaries");
 
 export const getCareers = careersApi.all;
 export const getCareerById = careersApi.byId;
+
+// Suggested subjects (Grades 10-12) and bursaries for one career's field.
+export const getCareerPathway = (id) => request(`/careers/${encodeURIComponent(id)}/pathway`);

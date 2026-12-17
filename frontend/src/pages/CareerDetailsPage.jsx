@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
-import { getCareerById } from "../services/api.js";
+import { getCareerById, getCareerPathway } from "../services/api.js";
 import Loading from "../components/Loading.jsx";
 
 export default function CareerDetailsPage() {
@@ -8,12 +8,14 @@ export default function CareerDetailsPage() {
   const [career, setCareer] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [pathway, setPathway] = useState(null);
 
   useEffect(() => {
     getCareerById(id)
       .then(setCareer)
       .catch(() => setError("We could not find this career."))
       .finally(() => setLoading(false));
+    getCareerPathway(id).then(setPathway).catch(() => setPathway(null));
   }, [id]);
 
   if (loading) return <Loading />;
@@ -26,17 +28,27 @@ export default function CareerDetailsPage() {
       {career.careerFieldName && <p className="badge">{career.careerFieldName}</p>}
       <p className="lead">{career.description}</p>
 
-      <h2>Your career pathway</h2>
-      <ol className="pathway">
-        <li><strong>Your school years</strong> (Grades 9-12): choose subjects that support this career.</li>
-        <li><strong>After matric</strong>: explore qualifications related to this career.</li>
-        <li><strong>Choose an institution</strong>: look at universities and colleges that offer them.</li>
-        <li><strong>Check admission requirements</strong>: compare your marks with the published requirements.</li>
-        <li><strong>Explore funding</strong>: <Link to="/bursaries">browse bursaries</Link>.</li>
-      </ol>
-      <p className="note">
-        Illustrative pathway. Always check each institution's current information.
-      </p>
+      <h2>Subjects for Grades 10 to 12</h2>
+      <p className="prose">You choose your subjects at the end of Grade 9 and keep them until matric. These are suggested for this career.</p>
+      {pathway?.subjects?.length ? (
+        <div className="option-list">
+          {pathway.subjects.map((s) => <span key={s.name} className="badge">{s.name}</span>)}
+        </div>
+      ) : <p className="note">No subject suggestions yet for this career.</p>}
+      <p className="note">Requirements differ by institution. Check each programme's official page.</p>
+
+      <h2>Bursaries for {career.careerFieldName || "this field"}</h2>
+      {pathway?.bursaries?.length ? (
+        <>
+          <p className="note">Showing {pathway.bursaries.length} of {pathway.totalBursaries}. Check the funder's official page for requirements and dates.</p>
+          {pathway.bursaries.map((b) => (
+            <a key={b.id} className="card row" href={b.url} target="_blank" rel="noreferrer">
+              <h3>{b.name}</h3><span aria-hidden="true">↗</span>
+            </a>
+          ))}
+        </>
+      ) : <p className="note">No bursaries listed for this field yet.</p>}
+      <p><Link to="/bursaries">Browse all bursaries</Link></p>
     </section>
   );
 }
